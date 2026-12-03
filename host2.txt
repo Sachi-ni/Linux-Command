@@ -1,0 +1,119 @@
+Basic Commands
+1. Display the current date and time.
+2. Display the logged-in username.
+3. Display the computer hostname.
+4. Display the Linux kernel name.
+5. Display the system uptime.
+6. List all files and directories in your current location.
+7. Display your current working directory
+		
+		dcs-user@dcs-user:/$ date
+		Thu Dec  3 03:20:39 PM GMT 2026
+		dcs-user@dcs-user:/$ time
+
+		real	0m0.000s
+		user	0m0.000s
+		sys	0m0.000s
+		dcs-user@dcs-user:/$ uptime
+		 15:20:44 up 51 min,  1 user,  load average: 0.06, 0.11, 0.11
+		dcs-user@dcs-user:/$ uname
+		Linux
+		dcs-user@dcs-user:/$ hostname
+		dcs-user
+		dcs-user@dcs-user:/$ whoami
+		dcs-user
+		dcs-user@dcs-user:/$ ls
+		bin   cdrom  etc   lib    lost+found  mnt  proc  run   snap  sys  usr
+		boot  dev    home  lib64  media       opt  root  sbin  srv   tmp  var
+		dcs-user@dcs-user:/$ echo ~
+		/home/dcs-user
+----------------------------------------------------------------------------------
+File Creation and Display
+1. Create a file called student.txt.
+2. Enter your name, registration number and course name.
+3. Display the contents of student.txt.
+4. Create another file called information.txt.
+5. Enter five lines of information.
+6. Display the contents of information.txt.
+
+	dcs-user@dcs-user:/$ cd home/
+	dcs-user@dcs-user:/home$ cd dcs-user/
+	dcs-user@dcs-user:~$ cat > student.txt
+	name:Sachini
+	reg no:2022/csc/060
+	course name:Systems and Network Administration
+	dcs-user@dcs-user:~$ cat student.txt
+	name:Sachini
+	reg no:2022/csc/060
+	course name:Systems and Network Administration
+	dcs-user@dcs-user:~$ cat > information.txt
+	chathu
+	shashi
+	ahinsa
+	nishadi
+	randi
+	dcs-user@dcs-user:~$ cat information.txt
+	chathu
+	shashi
+	ahinsa
+	nishadi
+	randi
+----------------------------------------------------------------------------------
+File Copying
+1. Create a file called first.txt.
+2. Enter some text into the file.
+3. Copy the contents of first.txt into second.txt using cat.
+4. Display both files.
+5. Copy first.txt into third.txt using the cp command.
+6. Display the contents of third.txt.
+
+	cs-user@dcs-user:~$ cat > first.txt
+	Shall I compare thee to a summer's day?
+	Thou art more lovely and more temperate.
+	dcs-user@dcs-user:~$ cat first.txt > second.txt
+	dcs-user@dcs-user:~$ ls
+	Desktop    Pictures   first.txt        second.txt
+	Documents  Public     information.txt  secret-of-the-universe.txt
+	Downloads  Templates  message.txt      snap
+	Music      Videos     poetry           student.txt
+	dcs-user@dcs-user:~$ cat first.txt 
+	Shall I compare thee to a summer's day?
+	Thou art more lovely and more temperate.
+	dcs-user@dcs-user:~$ cat sec
+	second.txt                  secret-of-the-universe.txt
+	dcs-user@dcs-user:~$ cat second.txt 
+	Shall I compare thee to a summer's day?
+	Thou art more lovely and more temperate.
+	dcs-user@dcs-user:~$ cp first.txt third.txt
+	dcs-user@dcs-user:~$ cat third.txt 
+	Shall I compare thee to a summer's day?
+	Thou art more lovely and more temperate.
+----------------------------------------------------------------------------------
+File Renaming and Deletion
+1. Rename third.txt to final.txt.
+2. Display the contents of final.txt.
+3. Delete second.txt.
+4. Verify that second.txt has been deleted
+
+	dcs-user@dcs-user:~$ mv third.txt final.txt
+	dcs-user@dcs-user:~$ cat final.txt 
+	Shall I compare thee to a summer's day?
+	Thou art more lovely and more temperate.
+	dcs-user@dcs-user:~$ rm second.txt 
+	dcs-user@dcs-user:~$ ls
+	Desktop    Pictures   final.txt        poetry
+	Documents  Public     first.txt        secret-of-the-universe.txt
+	Downloads  Templates  information.txt  snap
+	Music      Videos     message.txt      student.txt
+	
+--------------------------------------------------------------------------------------
+Directory Management
+1. Create a directory called Linux_Practical.
+2. Create a file called notes.txt in your home directory.
+3. Move notes.txt into Linux_Practical.
+4. List the contents of Linux_Practical.
+5. Rename notes.txt to linux_notes.txt.
+6. Display the contents of linux_notes.txt.
+
+	
+
