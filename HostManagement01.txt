@@ -1,0 +1,1222 @@
+. Login and Terminal Operations
+1. Log in to the Ubuntu operating system.
+2. Open a terminal window to start a shell.
+3. Execute the following commands one by one and observe their outputs.
+4. Use the ls command to check whether any files or directories are available.
+$ date
+$ whoami
+$ hostname
+$ uname
+$ uptime
+
+		cs-user@dcs-user:~$ ls
+		Desktop  Documents  Downloads  Music  Pictures  Public  Templates  Videos  snap
+		dcs-user@dcs-user:~$ ls a
+		ls: cannot access 'a': No such file or directory
+		dcs-user@dcs-user:~$ ls -a
+		.              .bash_logout  .config  .profile  Documents  Pictures   Videos
+		..             .bashrc       .gnupg   .ssh      Downloads  Public     snap
+		.bash_history  .cache        .local   Desktop   Music      Templates
+		dcs-user@dcs-user:~$ date
+		Thu Dec  3 02:40:36 PM GMT 2026
+		dcs-user@dcs-user:~$ whoami
+		dcs-user
+		dcs-user@dcs-user:~$ hostname
+		dcs-user
+		dcs-user@dcs-user:~$ uname
+		Linux
+		dcs-user@dcs-user:~$ uptime
+		 14:40:54 up 11 min,  1 user,  load average: 0.53, 0.53, 0.31
+----------------------------------------------------------------------------------
+5. Create a new file called hello.txt using the cat command.
+$ cat > hello.txt
+Enter the following content:
+Hello world!
+This is a text file.
+Press Enter and then Ctrl + D to finish creating the file.
+
+	dcs-user@dcs-user:~$ cat > hello.txt
+	Hello world!
+	This is a text file.
+6. Use ls to verify that the file has been created.
+	dcs-user@dcs-user:~$ ls
+	Desktop    Downloads  Pictures  Templates  hello.txt
+	Documents  Music      Public    Videos     snap
+
+7. Display the contents of the file.
+	dcs-user@dcs-user:~$ cat hello.txt
+	Hello world!
+	This is a text file.
+	
+Create a second file called secret-of-the-universe and enter any content of your
+choice.
+10. Verify the creation of the file using ls
+	dcs-user@dcs-user:~$ cat > secret-of-the-universe.txt
+	Good morning
+	Welcome to my world
+	dcs-user@dcs-user:~$ ls
+	Desktop    Downloads  Pictures  Templates  hello.txt                   snap
+	Documents  Music      Public    Videos     secret-of-the-universe.txt
+	dcs-user@dcs-user:~$ cat secret-of-the-universe.txt
+	Good morning
+	Welcome to my world
+	
+---------------------------------------------------------------------------------------
+3. Copying, Deleting and Renaming Files
+12. Copy the contents of secret-of-the-universe into a new file called answer.txt.
+$ cat source_file > destination_file
+	
+	dcs-user@dcs-user:~$ cat secret-of-the-universe.txt > answer.txt
+	
+
+13. Verify the copied file using ls and cat.
+	dcs-user@dcs-user:~$ ls
+	Desktop    Music     Templates   hello.txt
+	Documents  Pictures  Videos      secret-of-the-universe.txt
+	Downloads  Public    answer.txt  snap
+
+14. Now copy the contents of hello.txt into answer.txt.
+	dcs-user@dcs-user:~$ cat hello.txt > answer.txt
+
+15. Observe what happens to the previous contents of answer.txt
+	dcs-user@dcs-user:~$ cat answer.txt 
+	Good morning
+	Welcome to my world
+
+16. Delete the original file hello.txt.
+$ rm file_name
+17. Rename answer.txt to message.
+$ mv old_file_name new_file_name
+18. Verify each operation using ls and cat
+
+	cs-user@dcs-user:~$ rm hello.txt
+	dcs-user@dcs-user:~$ mv answer.txt message.txt
+	dcs-user@dcs-user:~$ ls
+	Desktop    Downloads  Pictures  Templates  message.txt                 snap
+	Documents  Music      Public    Videos     secret-of-the-universe.txt
+	dcs-user@dcs-user:~$ cat message.txt 
+	Hello world!
+	This is a text file.
+	
+
+19. Try deleting a file called missing.
+Observe the error message displayed
+	dcs-user@dcs-user:~$ mv missing.txt
+	mv: missing destination file operand after 'missing.txt'
+	Try 'mv --help' for more information.
+	
+20. Try copying secret-of-the-universe again without specifying a destination
+filename. Observe the result
+	dcs-user@dcs-user:~$ cat secret-of-the-universe.txt > 
+	bash: syntax error near unexpected token `newline'
+	
+-----------------------------------------------------------------------------------
+4. Understanding Directories and Navigation
+21. Use the pwd command to identify your current working directory.
+	cs-user@dcs-user:~$ pwd
+	/home/dcs-user
+	
+2. If you are not in your home directory, use cd without any arguments to navigate to your
+home directory.
+23. Navigate to the root directory and list its contents.
+$ cd /
+24. Identify the home directory in the root directory.
+25. Navigate into the home directory and list its contents.
+26. Identify the directory corresponding to your username using the whoami command.
+27. Navigate into your own home directory and verify your location using pwd.
+	dcs-user@dcs-user:~$ cd ..
+	dcs-user@dcs-user:/home$ cd /
+	dcs-user@dcs-user:/$ ls
+	bin   cdrom  etc   lib    lost+found  mnt  proc  run   snap  sys  usr
+	boot  dev    home  lib64  media       opt  root  sbin  srv   tmp  var
+	dcs-user@dcs-user:/$ cd home/
+	dcs-user@dcs-user:/home$ ls
+	dcs  dcs-user
+	dcs-user@dcs-user:/home$ whoami
+	dcs-user
+	dcs-user@dcs-user:/home$ pwd
+	/home
+	
+---------------------------------------------------------------------------------
+5. Creating, Renaming and Moving Files
+28. Create a text file called Shakespeare inside your home directory.
+Enter the following content:
+Shall I compare thee to a summer's day?
+Thou art more lovely and more temperate.
+	dcs-user@dcs-user:~$ cat > Shakespeare.txt
+	Shall I compare thee to a summer's day?
+	Thou art more lovely and more temperate.
+	
+29. Rename the file to sonnet-18.txt
+	dcs-user@dcs-user:~$ mv Shakespeare.txt sonnet-18.txt
+
+30. Create a new directory called poetry inside your home directory.
+31. Move the poem file into the newly created directory.
+$ mv file_name directory_name/
+32. Verify the file movement and display the poem using ls and cat
+	dcs-user@dcs-user:~$ mkdir poetry
+	dcs-user@dcs-user:~$ ls
+	Desktop    Music     Templates    poetry                      sonnet-18.txt
+	Documents  Pictures  Videos       secret-of-the-universe.txt
+	Downloads  Public    message.txt  snap
+	dcs-user@dcs-user:~$ mv sonnet-18.txt poetry/
+	dcs-user@dcs-user:~$ ls
+	Desktop    Music     Templates    poetry
+	Documents  Pictures  Videos       secret-of-the-universe.txt
+	Downloads  Public    message.txt  snap
+	dcs-user@dcs-user:~$ cat poetry/
+	cat: poetry/: Is a directory
+	dcs-user@dcs-user:~$ cd poetry/
+	dcs-user@dcs-user:~/poetry$ cat sonnet-18.txt 
+	Shall I compare thee to a summer's day?
+	Thou art more lovely and more temperate.
+	
+--------------------------------------------------------------------------------
+6. Exploring the /usr/share Directory
+33. From your home directory, list the files and directories inside /usr/share.
+34. Change your current directory to /usr/share.
+35. Use pwd to verify that you are in the correct directory.
+36. List the contents of the current directory.
+37. List the contents of the directory called doc.
+38. List the contents of the parent directory.
+39. List the contents of the directory above the parent directory.
+
+	dcs-user@dcs-user:/home$ ls /usr/share
+	GConf                        javascript
+	ModemManager                 kdump-tools
+	PackageKit                   kernel
+	X11                          keyrings
+	accountsservice              language-selector
+	aclocal                      language-support
+	alsa                         language-tools
+	alsa-base                    libc-bin
+	alsa-card-profile            libchewing
+	applications                 libdebuginfod-common
+	apport                       libdrm
+	appstream                    libgcrypt20
+	apt                          libgedit-gtksourceview-300
+	aspell                       libgweather-4
+	avahi                        libinput
+	backgrounds                  liblouis
+	base-files                   liblouisutdml
+	base-passwd                  libthai
+	bash-completion              libwacom
+	binfmts                      lightdm
+	bpfcc-tools                  lintian
+	brltty                       linux-sound-base
+	bug                          locale
+	ca-certificates              locale-langpack
+	chrony                       locales
+	cmake                        localsearch3
+	color                        m17n
+	colord                       m2300w
+	common-licenses              makedumpfile
+	console-setup                man
+	consolefonts                 maven-repo
+	consoletrans                 menu
+	coreutils                    metainfo
+	cups                         mime
+	dbus-1                       misc
+	dconf                        mobile-broadband-provider-info
+	debconf                      motd
+	debhelper                    nano
+	debianutils                  nautilus
+	defaults                     netplan
+	desktop-directories          networks
+	dict                         opencc
+	dictionaries-common          openvpn
+	distro-info                  org.gnome.Characters
+	djvu                         os-prober
+	dns                          p11-kit
+	dnsmasq-base                 package-data-downloads
+	doc                          pam
+	doc-base                     pam-configs
+	dot.bashrc                   perl
+	dot.profile                  perl-openssl-defaults
+	dot.profile.md5sums          perl5
+	dpkg                         pipewire
+	drirc.d                      pixmaps
+	emacs                        pkgconfig
+	emacsen-common               plymouth
+	enchant-2                    pnm2ppa
+	evolution-data-server        polkit-1
+	factory                      poppler
+	file                         ppd
+	fish                         ppdc
+	fontconfig                   ppp
+	fonts                        profile
+	fonts-droid-fallback         profile.md5sums
+	foo2qpdl                     publicsuffix
+	foo2zjs                      pyshared
+	fwupd                        python-apt
+	gamemode                     python-babel-localedata
+	gcc                          python3
+	gdb                          readline
+	gdm                          resources
+	gettext                      rsync
+	ghostscript                  rsyslog
+	glade                        rygel
+	glib-2.0                     screen
+	glvnd                        seahorse
+	glycin-loaders               secureboot
+	gnome                        sgml
+	gnome-background-properties  sgml-base
+	gnome-bluetooth-3.0          sgml-data
+	gnome-control-center         snapd
+	gnome-initial-setup          snmp
+	gnome-remote-desktop         sounds
+	gnome-session                source-highlight
+	gnome-settings-daemon        spa-0.2
+	gnome-shell                  speech-dispatcher
+	gnupg                        ssl-cert
+	groff                        sssd
+	grub                         sudo-common
+	gst-plugins-base             system-config-printer
+	gstreamer-1.0                systemd
+	gtk-3.0                      systemtap
+	gtk-4.0                      tabset
+	gtk-engines                  tcltk
+	gtksourceview-2.0            terminfo
+	gtksourceview-3.0            themes
+	gtksourceview-4              thumbnailers
+	gtksourceview-5              ubuntu
+	gupnp-av                     ubuntu-drivers-common
+	gupnp-dlna-2.0               ubuntu-release-upgrader
+	gvfs                         ucf
+	help                         ufw
+	help-langpack                unattended-upgrades
+	hplip                        unity
+	hunspell                     update-manager
+	hunspell-bdic                update-notifier
+	hwdata                       usb_modeswitch
+	i18n                         user-session-migration
+	ibus                         util-linux
+	ibus-table                   vim
+	icons                        vulkan
+	ieee-data                    wayland-sessions
+	im-config                    wireplumber
+	info                         xdg-desktop-portal
+	info.dir                     xdg-terminal-exec
+	initramfs-tools              xkeyboard-config-2
+	installed-tests              xml
+	ipp-usb                      xml-core
+	iproute2                     yelp
+	iptables                     yelp-xsl
+	iso-codes                    zoneinfo
+	java                         zsh
+	dcs-user@dcs-user:/home$ cd /usr/share
+	dcs-user@dcs-user:/usr/share$ pwd
+	/usr/share
+	dcs-user@dcs-user:/usr/share$ ls
+	GConf                        javascript
+	ModemManager                 kdump-tools
+	PackageKit                   kernel
+	X11                          keyrings
+	accountsservice              language-selector
+	aclocal                      language-support
+	alsa                         language-tools
+	alsa-base                    libc-bin
+	alsa-card-profile            libchewing
+	applications                 libdebuginfod-common
+	apport                       libdrm
+	appstream                    libgcrypt20
+	apt                          libgedit-gtksourceview-300
+	aspell                       libgweather-4
+	avahi                        libinput
+	backgrounds                  liblouis
+	base-files                   liblouisutdml
+	base-passwd                  libthai
+	bash-completion              libwacom
+	binfmts                      lightdm
+	bpfcc-tools                  lintian
+	brltty                       linux-sound-base
+	bug                          locale
+	ca-certificates              locale-langpack
+	chrony                       locales
+	cmake                        localsearch3
+	color                        m17n
+	colord                       m2300w
+	common-licenses              makedumpfile
+	console-setup                man
+	consolefonts                 maven-repo
+	consoletrans                 menu
+	coreutils                    metainfo
+	cups                         mime
+	dbus-1                       misc
+	dconf                        mobile-broadband-provider-info
+	debconf                      motd
+	debhelper                    nano
+	debianutils                  nautilus
+	defaults                     netplan
+	desktop-directories          networks
+	dict                         opencc
+	dictionaries-common          openvpn
+	distro-info                  org.gnome.Characters
+	djvu                         os-prober
+	dns                          p11-kit
+	dnsmasq-base                 package-data-downloads
+	doc                          pam
+	doc-base                     pam-configs
+	dot.bashrc                   perl
+	dot.profile                  perl-openssl-defaults
+	dot.profile.md5sums          perl5
+	dpkg                         pipewire
+	drirc.d                      pixmaps
+	emacs                        pkgconfig
+	emacsen-common               plymouth
+	enchant-2                    pnm2ppa
+	evolution-data-server        polkit-1
+	factory                      poppler
+	file                         ppd
+	fish                         ppdc
+	fontconfig                   ppp
+	fonts                        profile
+	fonts-droid-fallback         profile.md5sums
+	foo2qpdl                     publicsuffix
+	foo2zjs                      pyshared
+	fwupd                        python-apt
+	gamemode                     python-babel-localedata
+	gcc                          python3
+	gdb                          readline
+	gdm                          resources
+	gettext                      rsync
+	ghostscript                  rsyslog
+	glade                        rygel
+	glib-2.0                     screen
+	glvnd                        seahorse
+	glycin-loaders               secureboot
+	gnome                        sgml
+	gnome-background-properties  sgml-base
+	gnome-bluetooth-3.0          sgml-data
+	gnome-control-center         snapd
+	gnome-initial-setup          snmp
+	gnome-remote-desktop         sounds
+	gnome-session                source-highlight
+	gnome-settings-daemon        spa-0.2
+	gnome-shell                  speech-dispatcher
+	gnupg                        ssl-cert
+	groff                        sssd
+	grub                         sudo-common
+	gst-plugins-base             system-config-printer
+	gstreamer-1.0                systemd
+	gtk-3.0                      systemtap
+	gtk-4.0                      tabset
+	gtk-engines                  tcltk
+	gtksourceview-2.0            terminfo
+	gtksourceview-3.0            themes
+	gtksourceview-4              thumbnailers
+	gtksourceview-5              ubuntu
+	gupnp-av                     ubuntu-drivers-common
+	gupnp-dlna-2.0               ubuntu-release-upgrader
+	gvfs                         ucf
+	help                         ufw
+	help-langpack                unattended-upgrades
+	hplip                        unity
+	hunspell                     update-manager
+	hunspell-bdic                update-notifier
+	hwdata                       usb_modeswitch
+	i18n                         user-session-migration
+	ibus                         util-linux
+	ibus-table                   vim
+	icons                        vulkan
+	ieee-data                    wayland-sessions
+	im-config                    wireplumber
+	info                         xdg-desktop-portal
+	info.dir                     xdg-terminal-exec
+	initramfs-tools              xkeyboard-config-2
+	installed-tests              xml
+	ipp-usb                      xml-core
+	iproute2                     yelp
+	iptables                     yelp-xsl
+	iso-codes                    zoneinfo
+	java                         zsh
+	dcs-user@dcs-user:/usr/share$ cd doc ls
+	bash: cd: too many arguments
+	dcs-user@dcs-user:/usr/share$ cd doc 
+	dcs-user@dcs-user:/usr/share/doc$ ls
+	3cpio                              libmount1
+	accountsservice                    libmozjs-140-0
+	acl                                libmp3lame0
+	adduser                            libmpc3
+	adwaita-icon-theme                 libmpfr6
+	alsa-base                          libmpg123-0t64
+	alsa-topology-conf                 libmsgraph-1-1
+	alsa-ucm-conf                      libmtdev1t64
+	alsa-utils                         libmtp-common
+	amd64-microcode                    libmtp-runtime
+	anacron                            libmtp9t64
+	apparmor                           libmutter-18-0
+	apport                             libnautilus-extension4
+	apport-core-dump-handler           libncurses6
+	apport-gtk                         libncursesw6
+	apport-symptoms                    libndp0
+	appstream                          libnet-dbus-perl
+	apt                                libnet-http-perl
+	apt-config-icons                   libnet-smtp-ssl-perl
+	apt-config-icons-hidpi             libnet-ssleay-perl
+	aptdaemon                          libnetfilter-conntrack3
+	aptdaemon-data                     libnetplan1
+	aspell                             libnettle8t64
+	aspell-en                          libnewt0.52
+	at-spi2-common                     libnfnetlink0
+	at-spi2-core                       libnfs14
+	avahi-daemon                       libnfsidmap1
+	baobab                             libnftables1
+	base-files                         libnftnl11
+	base-passwd                        libnghttp2-14
+	bash                               libnl-3-200
+	bash-completion                    libnl-genl-3-200
+	bc                                 libnl-route-3-200
+	bind9-dnsutils                     libnm0
+	bind9-host                         libnma-common
+	bind9-libs                         libnma-gtk4-0
+	binutils                           libnma0
+	binutils-common                    libnotify-bin
+	binutils-x86-64-linux-gnu          libnotify4
+	bluez                              libnpth0t64
+	bluez-cups                         libnspr4
+	bluez-obexd                        libnss-mdns
+	bolt                               libnss-sss
+	bpfcc-tools                        libnss-systemd
+	bpftool                            libnss3
+	bpftrace                           libntfs-3g89t64
+	brltty                             libnuma1
+	bsdextrautils                      libnvme1t64
+	bsdutils                           liboeffis1
+	bubblewrap                         libogg0
+	busybox-initramfs                  libonig5
+	busybox-static                     libopencc-data
+	ca-certificates                    libopencc1.1
+	chrony                             libopenjp2-7
+	cloud-guest-utils                  libopus0
+	cloud-init                         liborc-0.4-0t64
+	cloud-init-base                    libotf1
+	colord                             libp11-kit0
+	colord-data                        libpackagekit-glib2-18
+	command-not-found                  libpam-cap
+	console-setup                      libpam-fprintd
+	console-setup-linux                libpam-gnome-keyring
+	coreutils                          libpam-modules
+	coreutils-from-uutils              libpam-modules-bin
+	cpio                               libpam-pwquality
+	cpp                                libpam-runtime
+	cpp-15                             libpam-sss
+	cpp-15-x86-64-linux-gnu            libpam-systemd
+	cpp-x86-64-linux-gnu               libpam0g
+	cracklib-runtime                   libpanel-1-1
+	crash                              libpanel-common
+	cron                               libpango-1.0-0
+	cron-daemon-common                 libpangocairo-1.0-0
+	cups                               libpangoft2-1.0-0
+	cups-browsed                       libpangoxft-1.0-0
+	cups-bsd                           libpaper
+	cups-client                        libpaper-utils
+	cups-common                        libpaper2
+	cups-core-drivers                  libparted2t64
+	cups-daemon                        libpath-utils1t64
+	cups-filters                       libpcap0.8t64
+	cups-filters-core-drivers          libpcaudio0
+	cups-ipp-utils                     libpci3
+	cups-pk-helper                     libpciaccess0
+	cups-ppdc                          libpcre2-32-0
+	cups-server-common                 libpcre2-8-0
+	dash                               libpcsclite1
+	dbus                               libperl5.40
+	dbus-bin                           libphonenumber8
+	dbus-daemon                        libpinyin-data
+	dbus-session-bus-common            libpinyin15
+	dbus-system-bus-common             libpipeline1
+	dbus-user-session                  libpipewire-0.3-0t64
+	dc                                 libpipewire-0.3-common
+	dconf-cli                          libpipewire-0.3-modules
+	dconf-gsettings-backend            libpixman-1-0
+	dconf-service                      libpkcs11-helper1t64
+	debconf                            libplist-2.0-4
+	debconf-i18n                       libplymouth5
+	debianutils                        libpng16-16t64
+	desktop-file-utils                 libpolkit-agent-1-0
+	dhcpcd-base                        libpolkit-gobject-1-0
+	dictionaries-common                libpoppler-cpp3
+	diffutils                          libpoppler-glib8t64
+	dirmngr                            libpoppler156
+	distro-info                        libpopt0
+	distro-info-data                   libportal-gtk4-1
+	dmidecode                          libportal1
+	dmsetup                            libppd2
+	dmz-cursor-theme                   libppd2-common
+	dns-root-data                      libppsdocument-4.0-6
+	dnsmasq-base                       libppsview-4.0-5
+	docbook-xml                        libproc2-0
+	dosfstools                         libprotobuf32t64
+	dpkg                               libproxy1v5
+	dracut                             libpsl5t64
+	dracut-core                        libpulse-mainloop-glib0
+	dracut-install                     libpulse0
+	e2fsprogs                          libpwquality-common
+	eatmydata                          libpwquality1
+	ed                                 libpython3-stdlib
+	efibootmgr                         libpython3.14
+	eject                              libpython3.14-minimal
+	emacsen-common                     libpython3.14-stdlib
+	enchant-2                          libqmi-glib5
+	espeak-ng-data                     libqmi-proxy
+	ethtool                            libqmi-utils
+	evolution-data-server              libqpdf30
+	evolution-data-server-common       libqrtr-glib0
+	exfatprogs                         libraqm0
+	fdisk                              libraw1394-11
+	file                               libreadline8t64
+	findutils                          libref-array1t64
+	firefox                            librest-1.0-0
+	firmware-sof-signed                libroc0.4
+	fontconfig                         librsvg2-2
+	fontconfig-config                  librsvg2-common
+	fonts-dejavu-core                  librtmp1
+	fonts-dejavu-mono                  librygel-core-2.8-0
+	fonts-droid-fallback               librygel-db-2.8-0
+	fonts-liberation                   librygel-renderer-2.8-0
+	fonts-liberation-sans-narrow       librygel-server-2.8-0
+	fonts-noto-cjk                     libsamplerate0
+	fonts-noto-color-emoji             libsane-common
+	fonts-noto-core                    libsane-hpaio
+	fonts-noto-mono                    libsane1
+	fonts-ubuntu                       libsasl2-2
+	fonts-urw-base35                   libsasl2-modules
+	foomatic-db-compressed-ppds        libsasl2-modules-db
+	fprintd                            libsasl2-modules-gssapi-mit
+	friendly-recovery                  libsbc1
+	ftp                                libseccomp2
+	fuse3                              libsecret-1-0
+	fwupd                              libsecret-common
+	fwupd-signed                       libselinux1
+	gamemode                           libsemanage-common
+	gamemode-daemon                    libsemanage2
+	gcc-15-base                        libsensors-config
+	gcc-16-base                        libsensors5
+	gcr                                libsepol2
+	gcr4                               libsframe3
+	gdb                                libsharpyuv0
+	gdisk                              libshout3
+	gdm3                               libsimdutf31
+	geoclue-2.0                        libslang2
+	geocode-glib-common                libsm6
+	gettext-base                       libsmartcols1
+	ghostscript                        libsmbclient0
+	gir1.2-accountsservice-1.0         libsnapd-glib-2-1
+	gir1.2-adw-1                       libsnappy1v5
+	gir1.2-atk-1.0                     libsndfile1
+	gir1.2-atspi-2.0                   libsnmp-base
+	gir1.2-dbusmenu-glib-0.4           libsnmp40t64
+	gir1.2-freedesktop                 libsonic0
+	gir1.2-gck-2                       libsoup-3.0-0
+	gir1.2-gcr-4                       libsoup-3.0-common
+	gir1.2-gdesktopenums-3.0           libsource-highlight-common
+	gir1.2-gdkpixbuf-2.0               libsource-highlight4t64
+	gir1.2-gdm-1.0                     libspa-0.2-bluetooth
+	gir1.2-geoclue-2.0                 libspa-0.2-modules
+	gir1.2-girepository-3.0            libspeechd-module0
+	gir1.2-glib-2.0                    libspeechd2
+	gir1.2-gmenu-3.0                   libspeex1
+	gir1.2-gnomeautoar-0.1             libspeexdsp1
+	gir1.2-gnomebg-4.0                 libspelling-1-2
+	gir1.2-gnomebluetooth-3.0          libspelling-common
+	gir1.2-gnomedesktop-3.0            libsqlite3-0
+	gir1.2-gnomedesktop-4.0            libss2
+	gir1.2-gnomeqr-4.0                 libssh2-1t64
+	gir1.2-graphene-1.0                libssl3t64
+	gir1.2-gstreamer-1.0               libsss-certmap0
+	gir1.2-gtk-3.0                     libsss-idmap0
+	gir1.2-gtk-4.0                     libsss-nss-idmap0
+	gir1.2-gweather-4.0                libstartup-notification0
+	gir1.2-handy-1                     libstdc++6
+	gir1.2-harfbuzz-0.0                libstemmer0d
+	gir1.2-ibus-1.0                    libsysprof-6-6
+	gir1.2-javascriptcoregtk-4.1       libsysprof-6-modules
+	gir1.2-mutter-18                   libsystemd-shared
+	gir1.2-nm-1.0                      libsystemd0
+	gir1.2-nma4-1.0                    libtag2
+	gir1.2-notify-0.7                  libtalloc2
+	gir1.2-packagekitglib-1.0          libtasn1-6
+	gir1.2-pango-1.0                   libtcl8.6
+	gir1.2-polkit-1.0                  libtdb1
+	gir1.2-rsvg-2.0                    libteamdctl0
+	gir1.2-secret-1                    libtevent0t64
+	gir1.2-snapd-2                     libtext-charwidth-perl
+	gir1.2-soup-3.0                    libtext-iconv-perl
+	gir1.2-upowerglib-1.0              libtext-wrapi18n-perl
+	gir1.2-vte-2.91                    libthai-data
+	gir1.2-webkit2-4.1                 libthai0
+	gir1.2-wnck-3.0                    libtheora1
+	gjs                                libtheoradec2
+	glib-networking                    libtheoraenc2
+	glib-networking-common             libtie-ixhash-perl
+	glib-networking-services           libtiff6
+	glycin-loaders                     libtimedate-perl
+	glycin-thumbnailers                libtinfo6
+	gnome-accessibility-themes         libtinysparql-3.0-0
+	gnome-bluetooth-3-common           libtirpc-common
+	gnome-bluetooth-sendto             libtirpc3t64
+	gnome-calculator                   libtotem-plparser-common
+	gnome-characters                   libtotem-plparser18
+	gnome-clocks                       libtraceevent1
+	gnome-control-center               libtraceevent1-plugin
+	gnome-control-center-data          libtracefs1
+	gnome-control-center-faces         libtry-tiny-perl
+	gnome-desktop3-data                libtss2-esys-3.0.2-0t64
+	gnome-disk-utility                 libtss2-mu-4.0.1-0t64
+	gnome-font-viewer                  libtss2-rc0t64
+	gnome-initial-setup                libtss2-sys1t64
+	gnome-keyring                      libtss2-tcti-cmd0t64
+	gnome-keyring-pkcs11               libtss2-tcti-device0t64
+	gnome-logs                         libtss2-tcti-libtpms0t64
+	gnome-menus                        libtss2-tcti-mssim0t64
+	gnome-online-accounts              libtss2-tcti-spi-helper0t64
+	gnome-remote-desktop               libtss2-tcti-swtpm0t64
+	gnome-session-bin                  libtss2-tctildr0t64
+	gnome-session-canberra             libtwolame0
+	gnome-session-common               libuchardet0
+	gnome-settings-daemon              libudev1
+	gnome-settings-daemon-common       libudisks2-0
+	gnome-shell                        libunistring5
+	gnome-shell-common                 libunity-protocol-private0
+	gnome-shell-ubuntu-extensions      libunity-scopes-json-def-desktop
+	gnome-text-editor                  libunity9
+	gnome-themes-extra                 libunwind8
+	gnome-themes-extra-data            libupower-glib3
+	gnome-user-docs                    liburcu8t64
+	gnu-coreutils                      liburi-perl
+	gnupg                              liburing2
+	gnupg-l10n                         libusb-1.0-0
+	gnupg-utils                        libusbmuxd-2.0-7
+	gpg                                libuuid1
+	gpg-agent                          libuv1t64
+	gpg-wks-client                     libv4l-0t64
+	gpgconf                            libv4lconvert0t64
+	gpgsm                              libva-drm2
+	gpgv                               libva2
+	grep                               libvisual-0.4-0
+	groff-base                         libvolume-key1
+	grub-common                        libvorbis0a
+	grub-efi-amd64                     libvorbisenc2
+	grub-efi-amd64-bin                 libvorbisfile3
+	grub-efi-amd64-signed              libvpx12
+	grub-efi-amd64-unsigned            libvte-2.91-0
+	grub2-common                       libvte-2.91-common
+	gsettings-desktop-schemas          libvte-2.91-gtk4-0
+	gsettings-ubuntu-schemas           libvulkan1
+	gstreamer1.0-alsa                  libwacom-common
+	gstreamer1.0-gl                    libwacom9
+	gstreamer1.0-packagekit            libwavpack1
+	gstreamer1.0-pipewire              libwayland-client0
+	gstreamer1.0-plugins-base          libwayland-cursor0
+	gstreamer1.0-plugins-base-apps     libwayland-egl1
+	gstreamer1.0-plugins-good          libwayland-server0
+	gstreamer1.0-tools                 libwbclient0
+	gstreamer1.0-x                     libwebkit2gtk-4.1-0
+	gtk-update-icon-cache              libwebkitgtk-6.0-4
+	gtk2-engines-murrine               libwebp7
+	gtk2-engines-pixbuf                libwebpdemux2
+	gvfs                               libwebpmux3
+	gvfs-backends                      libwebrtc-audio-processing-1-3
+	gvfs-common                        libwhoopsie-preferences0
+	gvfs-daemons                       libwhoopsie0
+	gvfs-fuse                          libwinpr3-3
+	gvfs-libs                          libwireplumber-0.5-0
+	gzip                               libwmf-0.2-7
+	hdparm                             libwmf-0.2-7-gtk
+	heif-gdk-pixbuf                    libwmflite-0.2-7
+	heif-thumbnailer                   libwnck-3-0
+	hicolor-icon-theme                 libwnck-3-common
+	hostname                           libwrap0
+	hplip                              libwww-perl
+	hplip-data                         libwww-robotrules-perl
+	hunspell-en-us                     libx11-6
+	hwctl                              libx11-data
+	hwdata                             libx11-protocol-perl
+	ibus                               libx11-xcb1
+	ibus-data                          libxau6
+	ibus-gtk                           libxaw7
+	ibus-gtk3                          libxcb-dri3-0
+	ibus-gtk4                          libxcb-glx0
+	ibus-table                         libxcb-present0
+	ibus-table-cangjie-big             libxcb-randr0
+	ibus-table-cangjie3                libxcb-render0
+	ibus-table-cangjie5                libxcb-res0
+	ibverbs-providers                  libxcb-shape0
+	ieee-data                          libxcb-shm0
+	iio-sensor-proxy                   libxcb-sync1
+	im-config                          libxcb-util1
+	inetutils-telnet                   libxcb-xfixes0
+	info                               libxcb1
+	init                               libxcomposite1
+	init-system-helpers                libxcursor1
+	initramfs-tools-bin                libxcvt0
+	initramfs-tools-core               libxdamage1
+	inputattach                        libxdmcp6
+	install-info                       libxext6
+	intel-microcode                    libxfixes3
+	ipp-usb                            libxfont2
+	iproute2                           libxft2
+	iptables                           libxi6
+	iputils-ping                       libxinerama1
+	iputils-tracepath                  libxkbcommon0
+	iso-codes                          libxkbfile1
+	iucode-tool                        libxkbregistry0
+	iw                                 libxml-parser-perl
+	jq                                 libxml-twig-perl
+	kbd                                libxml-xpathengine-perl
+	kdump-tools                        libxml2-16
+	kexec-tools                        libxmlb2
+	keyboard-configuration             libxmu6
+	klibc-utils                        libxmuu1
+	kmod                               libxpm4
+	krb5-locales                       libxrandr2
+	language-pack-en                   libxrender1
+	language-pack-en-base              libxres1
+	language-pack-gnome-en             libxshmfence1
+	language-pack-gnome-en-base        libxslt1.1
+	language-selector-common           libxt6t64
+	language-selector-gnome            libxtables12
+	laptop-detect                      libxtst6
+	ldap-utils                         libxv1
+	less                               libxxf86dga1
+	libaa1                             libxxf86vm1
+	libabsl20260107                    libxxhash0
+	libaccountsservice0                libyaml-0-2
+	libacl1                            libyelp-1-0
+	libadwaita-1-0                     libzstd1
+	libao-common                       linux-base
+	libao4                             linux-firmware
+	libaom3                            linux-firmware-amd-graphics
+	libapparmor1                       linux-firmware-amd-misc
+	libappstream5                      linux-firmware-broadcom-wireless
+	libapt-pkg7.0                      linux-firmware-intel-graphics
+	libarchive13t64                    linux-firmware-intel-misc
+	libasound2-data                    linux-firmware-intel-wireless
+	libasound2t64                      linux-firmware-marvell-prestera
+	libaspell15                        linux-firmware-marvell-wireless
+	libassuan9                         linux-firmware-mediatek
+	libasyncns0                        linux-firmware-mellanox-spectrum
+	libatasmart4                       linux-firmware-misc
+	libatk-adaptor                     linux-firmware-netronome
+	libatk-bridge2.0-0t64              linux-firmware-nvidia-graphics
+	libatk1.0-0t64                     linux-firmware-qlogic
+	libatomic1                         linux-firmware-qualcomm-graphics
+	libatopology2t64                   linux-firmware-qualcomm-misc
+	libatspi2.0-0t64                   linux-firmware-qualcomm-wireless
+	libattr1                           linux-firmware-realtek
+	libaudit-common                    linux-generic-hwe-24.04
+	libaudit1                          linux-generic-hwe-26.04
+	libauthen-sasl-perl                linux-headers-7.0.0-34
+	libavahi-client3                   linux-headers-7.0.0-34-generic
+	libavahi-common-data               linux-headers-generic-hwe-26.04
+	libavahi-common3                   linux-image-7.0.0-34-generic
+	libavahi-core7                     linux-image-generic-hwe-26.04
+	libavahi-glib1                     linux-libc-dev
+	libavc1394-0                       linux-main-modules-zfs-7.0.0-34-generic
+	libayatana-appindicator3-1         linux-modules-7.0.0-34-generic
+	libayatana-ido3-0.4-0              linux-perf
+	libayatana-indicator3-7            linux-sound-base
+	libbabeltrace1                     linux-sysctl-defaults
+	libbasicobjects0t64                linux-tools-7.0.0-34
+	libbinutils                        linux-tools-7.0.0-34-generic
+	libblkid1                          linux-tools-common
+	libblockdev-crypto3                locales
+	libblockdev-fs3                    localsearch
+	libblockdev-loop3                  login
+	libblockdev-mdraid3                login.defs
+	libblockdev-nvme3                  logrotate
+	libblockdev-part3                  logsave
+	libblockdev-smart3                 loupe
+	libblockdev-swap3                  lsb-release
+	libblockdev-utils3                 lshw
+	libblockdev3                       lsof
+	libbluetooth3                      luit
+	libbpf1                            m17n-db
+	libbpfcc                           makedumpfile
+	libbrlapi0.8                       man-db
+	libbrotli1                         manpages
+	libbsd0                            manpages-dev
+	libbytesize-common                 mawk
+	libbytesize1                       media-types
+	libbz2-1.0                         memtest86+
+	libc-bin                           mesa-libgallium
+	libc-dev-bin                       mesa-vulkan-drivers
+	libc-gconv-modules-extra           mobile-broadband-provider-info
+	libc6                              modemmanager
+	libc6-dbg                          mokutil
+	libc6-dev                          mount
+	libcaca0                           mscompress
+	libcairo-gobject-perl              mtr-tiny
+	libcairo-gobject2                  mutter-common
+	libcairo-perl                      mutter-common-bin
+	libcairo-script-interpreter2       nano
+	libcairo2                          nautilus
+	libcamel-1.2-64t64                 nautilus-data
+	libcanberra-gtk3-0                 nautilus-sendto
+	libcanberra-gtk3-module            ncurses-base
+	libcanberra-pulse                  ncurses-bin
+	libcanberra0                       netbase
+	libcap-ng0                         netcat-openbsd
+	libcap2                            netplan
+	libcap2-bin                        netplan-generator
+	libcares2                          netplan.io
+	libcbor0.10                        network-manager
+	libcdio-cdda2t64                   network-manager-config-connectivity-ubuntu
+	libcdio-paranoia2t64               network-manager-l10n
+	libcdio19t64                       network-manager-openvpn
+	libcdparanoia0                     network-manager-openvpn-gnome
+	libchewing3                        network-manager-pptp
+	libchewing3-data                   network-manager-pptp-gnome
+	libclang-cpp21                     networkd-dispatcher
+	libclang1-21                       nftables
+	libclone-perl                      nm-connection-editor
+	libcollection4t64                  ntfs-3g
+	libcolord-gtk4-1t64                numactl
+	libcolord2                         openprinting-ppds
+	libcolorhug2                       openssh-client
+	libcom-err2                        openssl
+	libcrack2                          openssl-provider-legacy
+	libcrypt-urandom-perl              openvpn
+	libcrypt1                          orca
+	libcryptsetup12                    os-prober
+	libctf-nobfd0                      p11-kit
+	libctf0                            p11-kit-modules
+	libcue2                            packagekit
+	libcups2t64                        papers
+	libcupsfilters2-common             papers-common
+	libcupsfilters2t64                 parted
+	libcupsimage2t64                   passwd
+	libcurl3t64-gnutls                 patch
+	libcurl4t64                        pci.ids
+	libdaemon0                         pciutils
+	libdata-dump-perl                  pcmciautils
+	libdatrie1                         perl
+	libdb5.3t64                        perl-base
+	libdbus-1-3                        perl-modules-5.40
+	libdbusmenu-glib4                  perl-openssl-defaults
+	libdbusmenu-gtk3-4                 pinentry-curses
+	libdconf1                          pinentry-gnome3
+	libdebconfclient0                  pipewire
+	libdebuginfod-common               pipewire-alsa
+	libdebuginfod1t64                  pipewire-audio
+	libdecor-0-0                       pipewire-bin
+	libdecor-0-plugin-1-gtk            pipewire-pulse
+	libdee-1.0-4                       pkexec
+	libdeflate0                        plymouth
+	libdevmapper1.02.1                 plymouth-label
+	libdex-1-1                         plymouth-theme-spinner
+	libdhash1t64                       plymouth-theme-ubuntu-text
+	libdisplay-info3                   pnp.ids
+	libdjvulibre-text                  policykit-desktop-privileges
+	libdjvulibre21                     polkitd
+	libdotconf0                        poppler-data
+	libdrm-amdgpu1                     poppler-utils
+	libdrm-common                      power-profiles-daemon
+	libdrm-intel1                      powermgmt-base
+	libdrm2                            ppp
+	libduktape207                      pptp-linux
+	libdv4t64                          printer-driver-brlaser
+	libdw1t64                          printer-driver-c2esp
+	libeatmydata1                      printer-driver-foo2zjs
+	libebackend-1.2-11t64              printer-driver-foo2zjs-common
+	libebook-1.2-21t64                 printer-driver-hpcups
+	libebook-contacts-1.2-4t64         printer-driver-m2300w
+	libecal-2.0-3                      printer-driver-min12xxw
+	libedata-book-1.2-27t64            printer-driver-pnm2ppa
+	libedata-cal-2.0-2t64              printer-driver-postscript-hp
+	libedataserver-1.2-27t64           printer-driver-ptouch
+	libedataserverui-1.2-4t64          printer-driver-pxljr
+	libedit2                           printer-driver-sag-gdi
+	libeditorconfig0                   printer-driver-splix
+	libefiboot1t64                     procps
+	libefivar1t64                      psmisc
+	libegl-mesa0                       ptyxis
+	libegl1                            publicsuffix
+	libei1                             python-apt-common
+	libeis1                            python-babel-localedata
+	libelf1t64                         python3
+	libenchant-2-2                     python3-apport
+	libencode-locale-perl              python3-apt
+	libepoxy0                          python3-aptdaemon
+	libespeak-ng1                      python3-aptdaemon.gtk3widgets
+	libestr0                           python3-attr
+	libevdev2                          python3-autocommand
+	libexempi8                         python3-babel
+	libexif12                          python3-bcrypt
+	libexiv2-28                        python3-blinker
+	libexiv2-data                      python3-bpfcc
+	libexpat1                          python3-brlapi
+	libext2fs2t64                      python3-cairo
+	libextutils-depends-perl           python3-certifi
+	libfastjson4                       python3-cffi-backend
+	libfdisk1                          python3-chardet
+	libffi8                            python3-click
+	libfftw3-single3                   python3-commandnotfound
+	libfido2-1                         python3-configobj
+	libfile-basedir-perl               python3-cryptography
+	libfile-desktopentry-perl          python3-cups
+	libfile-listing-perl               python3-cupshelpers
+	libfile-mimeinfo-perl              python3-dasbus
+	libflac14                          python3-dbus
+	libflashrom1                       python3-debconf
+	libfont-afm-perl                   python3-debian
+	libfontconfig1                     python3-defer
+	libfontenc1                        python3-distro
+	libfprint-2-2                      python3-distro-info
+	libfprint-2-tod1                   python3-distupgrade
+	libfreeaptx0                       python3-gdbm
+	libfreerdp-server3-3               python3-gi
+	libfreerdp3-3                      python3-httplib2
+	libfreetype6                       python3-ibus-1.0
+	libfribidi0                        python3-idna
+	libftdi1-2                         python3-inflect
+	libfuse3-4                         python3-jaraco.context
+	libfwupd3                          python3-jaraco.functools
+	libfyaml0                          python3-jaraco.text
+	libgamemode0                       python3-jinja2
+	libgamemodeauto0                   python3-json-pointer
+	libgbm1                            python3-jsonpatch
+	libgcc-s1                          python3-jsonschema
+	libgck-1-0                         python3-jsonschema-specifications
+	libgck-2-2                         python3-jwt
+	libgcr-4-4                         python3-launchpadlib
+	libgcr-base-3-1                    python3-lazr.restfulclient
+	libgcr-ui-3-1                      python3-lazr.uri
+	libgcrypt20                        python3-linkify-it
+	libgd3                             python3-louis
+	libgdbm-compat4t64                 python3-markdown-it
+	libgdbm6t64                        python3-markupsafe
+	libgdk-pixbuf-2.0-0                python3-mdurl
+	libgdk-pixbuf2.0-bin               python3-minimal
+	libgdk-pixbuf2.0-common            python3-more-itertools
+	libgdm1                            python3-netaddr
+	libgee-0.8-2                       python3-netplan
+	libgeoclue-2-0                     python3-oauthlib
+	libgeocode-glib-2-0                python3-olefile
+	libgexiv2-2                        python3-passlib
+	libgif7                            python3-pexpect
+	libgirepository-1.0-1              python3-pil
+	libgirepository-2.0-0              python3-pkg-resources
+	libgjs0                            python3-problem-report
+	libgl1                             python3-psutil
+	libgl1-mesa-dri                    python3-ptyprocess
+	libgles2                           python3-pygments
+	libglib-object-introspection-perl  python3-pyparsing
+	libglib-perl                       python3-referencing
+	libglib2.0-0t64                    python3-requests
+	libglib2.0-bin                     python3-rich
+	libglib2.0-data                    python3-rpds-py
+	libglvnd0                          python3-serial
+	libglx-mesa0                       python3-setproctitle
+	libglx0                            python3-setuptools
+	libglycin-2-0                      python3-software-properties
+	libglycin-gtk4-2-0                 python3-speechd
+	libgmp10                           python3-sss
+	libgnome-autoar-0-0                python3-systemd
+	libgnome-bg-4-2t64                 python3-typeguard
+	libgnome-bluetooth-3.0-13          python3-typing-extensions
+	libgnome-bluetooth-ui-3.0-13       python3-uc-micro
+	libgnome-desktop-3-20t64           python3-update-manager
+	libgnome-desktop-4-2t64            python3-urllib3
+	libgnome-menu-3-0                  python3-wadllib
+	libgnome-qr-4-0                    python3-xdg
+	libgnome-qr-gtk-4-0                python3-xkit
+	libgnutls30t64                     python3-yaml
+	libgoa-1.0-0b                      python3-zipp
+	libgoa-1.0-common                  python3.14
+	libgoa-backend-1.0-2               python3.14-gdbm
+	libgomp1                           python3.14-minimal
+	libgpg-error-l10n                  readline-common
+	libgpg-error0                      resources
+	libgpgme45                         rfkill
+	libgpgmepp7                        rpcsvc-proto
+	libgphoto2-6                       rsync
+	libgphoto2-6t64                    rsyslog
+	libgphoto2-l10n                    rtkit
+	libgphoto2-port12                  rust-coreutils
+	libgphoto2-port12t64               rygel
+	libgpm2                            samba-libs
+	libgprofng0                        sane-airscan
+	libgraphene-1.0-0                  sane-utils
+	libgraphite2-3                     sbsigntool
+	libgs-common                       screen
+	libgs10                            seahorse
+	libgs10-common                     secureboot-db
+	libgsf-1-114                       sed
+	libgsf-1-common                    sensible-utils
+	libgsound0t64                      sgml-base
+	libgssapi-krb5-2                   sgml-data
+	libgssdp-1.6-0                     shared-mime-info
+	libgstreamer-gl1.0-0               shim-signed
+	libgstreamer-plugins-base1.0-0     snapd
+	libgstreamer-plugins-extra1.0-0    software-properties-common
+	libgstreamer1.0-0                  sound-icons
+	libgtk-3-0t64                      sound-theme-freedesktop
+	libgtk-3-bin                       speech-dispatcher
+	libgtk-3-common                    speech-dispatcher-audio-plugins
+	libgtk-4-1                         speech-dispatcher-espeak-ng
+	libgtk-4-bin                       spice-vdagent
+	libgtk-4-common                    squashfs-tools
+	libgtk3-perl                       ssl-cert
+	libgtksourceview-5-0               sssd
+	libgtksourceview-5-common          sssd-ad
+	libgtop-2.0-11                     sssd-ad-common
+	libgtop2-common                    sssd-common
+	libgudev-1.0-0                     sssd-ipa
+	libgupnp-1.6-0                     sssd-krb5
+	libgupnp-av-1.0-3                  sssd-krb5-common
+	libgupnp-dlna-2.0-4                sssd-ldap
+	libgusb2a                          sssd-proxy
+	libgweather-4-0t64                 strace
+	libgweather-4-common               sudo
+	libgxps2t64                        sudo-common
+	libhandy-1-0                       sudo-rs
+	libharfbuzz-gobject0               switcheroo-control
+	libharfbuzz-icu0                   sysprof
+	libharfbuzz-subset0                sysstat
+	libharfbuzz0b                      system-config-printer-common
+	libheif-plugin-aomdec              system-config-printer-udev
+	libheif-plugin-aomenc              systemd
+	libheif1                           systemd-cryptsetup
+	libhogweed6t64                     systemd-hwe-hwdb
+	libhpmud0                          systemd-oomd
+	libhtml-form-perl                  systemd-resolved
+	libhtml-format-perl                systemd-sysv
+	libhtml-parser-perl                sysvinit-utils
+	libhtml-tagset-perl                tar
+	libhtml-tree-perl                  tcl
+	libhttp-cookies-perl               tcl8.6
+	libhttp-daemon-perl                tcpdump
+	libhttp-date-perl                  tecla
+	libhttp-message-perl               telnet
+	libhttp-negotiate-perl             thermald
+	libhunspell-1.7-0                  time
+	libhwy1t64                         tinysparql
+	libhyphen0                         tnftp
+	libibus-1.0-5                      tpm-udev
+	libibverbs1                        trace-cmd
+	libical3t64                        tzdata
+	libice6                            ubuntu-advantage-desktop-daemon
+	libicu78                           ubuntu-desktop-minimal
+	libidn12                           ubuntu-docs
+	libidn2-0                          ubuntu-drivers-common
+	libiec61883-0                      ubuntu-insights
+	libieee1284-3t64                   ubuntu-kernel-accessories
+	libijs-0.35                        ubuntu-keyring
+	libimagequant0                     ubuntu-minimal
+	libimobiledevice-1.0-6             ubuntu-pro-client
+	libimobiledevice-glue-1.0-0        ubuntu-pro-client-l10n
+	libini-config5t64                  ubuntu-release-upgrader-core
+	libinih1                           ubuntu-release-upgrader-gtk
+	libinireader0                      ubuntu-report
+	libinput-bin                       ubuntu-session
+	libinput10                         ubuntu-settings
+	libinsights0                       ubuntu-standard
+	libio-html-perl                    ubuntu-wallpapers
+	libio-socket-ssl-perl              ubuntu-wallpapers-resolute
+	libio-stringy-perl                 ucf
+	libip4tc2                          udev
+	libip6tc2                          udisks2
+	libipa-hbac0t64                    ufw
+	libipc-system-simple-perl          unattended-upgrades
+	libipt2                            unzip
+	libisl23                           update-inetd
+	libjansson4                        update-manager
+	libjavascriptcoregtk-4.1-0         update-manager-core
+	libjavascriptcoregtk-6.0-1         update-notifier
+	libjbig0                           update-notifier-common
+	libjbig2dec0                       upower
+	libjcat1                           usb-modeswitch
+	libjemalloc2                       usb-modeswitch-data
+	libjpeg-turbo8                     usb.ids
+	libjpeg8                           usbmuxd
+	libjq1                             usbutils
+	libjs-sphinxdoc                    user-session-migration
+	libjson-c5                         util-linux
+	libjson-glib-1.0-0                 uuid-runtime
+	libjson-glib-1.0-common            vim-common
+	libjxl-gdk-pixbuf                  vim-tiny
+	libjxl0.11                         wamerican
+	libk5crypto3                       wbritish
+	libkeyutils1                       webp-pixbuf-loader
+	libklibc                           wget
+	libkmod2                           whiptail
+	libkrb5-3                          whoopsie
+	libkrb5support0                    whoopsie-preferences
+	libksba8                           wireless-regdb
+	liblc3-1                           wireplumber
+	liblcms2-2                         wpa_supplicant
+	liblcms2-utils                     wpasupplicant
+	libldacbt-abr2                     wsdd
+	libldacbt-enc2                     x11-common
+	libldap-common                     x11-utils
+	libldap2                           x11-xkb-utils
+	libldb2                            x11-xserver-utils
+	liblerc4                           xauth
+	libllvm21                          xbrlapi
+	liblmdb0                           xcursor-themes
+	liblocale-gettext-perl             xdg-dbus-proxy
+	liblouis-data                      xdg-desktop-portal
+	liblouis20                         xdg-desktop-portal-gnome
+	liblouisutdml-bin                  xdg-desktop-portal-gtk
+	liblouisutdml-data                 xdg-terminal-exec
+	liblouisutdml9t64                  xdg-user-dirs
+	liblsof0                           xdg-user-dirs-gtk
+	libltdl7                           xdg-utils
+	liblua5.4-0                        xfonts-base
+	liblwp-mediatypes-perl             xfonts-encodings
+	liblwp-protocol-https-perl         xfonts-utils
+	liblz4-1                           xkb-data
+	liblzma5                           xml-core
+	liblzo2-2                          xserver-common
+	libm17n-0                          xwayland
+	libmagic-mgc                       xxd
+	libmagic1t64                       xz-utils
+	libmailtools-perl                  yaru-theme-gnome-shell
+	libmalcontent-0-0                  yaru-theme-gtk
+	libmalcontent-common               yaru-theme-icon
+	libmarisa1                         yaru-theme-sound
+	libmaxminddb0                      yelp
+	libmbim-glib4                      yelp-xsl
+	libmbim-proxy                      zenity
+	libmbim-utils                      zenity-common
+	libmd0                             zip
+	libmediaart-2.0-0                  zlib1g
+	libmm-glib0                        zstd
+	libmnl0
+	dcs-user@dcs-user:/usr/share/doc$ cd ..
+	dcs-user@dcs-user:/usr/share$ cd ..
+	dcs-user@dcs-user:/usr$ ls
+	bin  games  include  lib  lib64  libexec  local  sbin  share  src
+	dcs-user@dcs-user:/usr$ cd ..
+	dcs-user@dcs-user:/$ ls
+	bin   cdrom  etc   lib    lost+found  mnt  proc  run   snap  sys  usr
+	boot  dev    home  lib64  media       opt  root  sbin  srv   tmp  var
+
+-----------------------------------------------------------------------------------
+7. Understanding the Home Directory Symbol
+40. Execute the following command and observe the output.
+$ echo ~
+41. Explain what the ~ symbol represents.
+42. Use cat to display the poem file located in your home directory using the ~/ syntax.
+43. Execute the command while your current working directory is different from your home
+directory. Observe whether the file can still be accessed.
+	dcs-user@dcs-user:/home$ echo ~
+	/home/dcs-user
+	dcs-user@dcs-user:/home$ cat ~/^C
+	dcs-user@dcs-user:/home$ cat ~/poetry/sonnet-18.txt 
+	Shall I compare thee to a summer's day?
+	Thou art more lovely and more temperate.
+	dcs-user@dcs-user:/home$ cd ..
+	dcs-user@dcs-user:/$ cat ~/poetry/sonnet-18.txt 
+	Shall I compare thee to a summer's day?
+	Thou art more lovely and more temperate.
+
+	
+
+
+
+
+
+
